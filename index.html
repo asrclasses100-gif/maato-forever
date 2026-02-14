@@ -1,0 +1,340 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Maato ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(to bottom,#000000,#0f0f0f);
+color:#f5d7a1;
+text-align:center;
+overflow-x:hidden;
+opacity:0;
+transition:2s ease;
+}
+
+/* Star Background */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:moveStars 60s linear infinite;
+z-index:-1;
+}
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:10000px 5000px;}
+}
+
+section{padding:60px 20px;}
+
+h1,h2{
+font-family:'Great Vibes',cursive;
+color:#ffd700;
+}
+
+h1{font-size:36px;}
+h2{font-size:26px;margin-bottom:20px;}
+
+p{
+max-width:95%;
+margin:20px auto;
+font-size:16px;
+line-height:1.6;
+}
+
+/* Glass Card */
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:25px;
+margin:20px auto;
+box-shadow:0 0 20px rgba(255,215,0,0.2);
+border:1px solid rgba(255,215,0,0.3);
+}
+
+/* Buttons */
+.btn{
+padding:12px 24px;
+font-size:16px;
+border-radius:30px;
+cursor:pointer;
+border:none;
+margin:10px;
+}
+
+.btn-yes{
+background:gold;
+color:black;
+box-shadow:0 0 15px gold;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 10px gold;}
+to{box-shadow:0 0 25px gold;}
+}
+
+.btn-no{
+background:#444;
+color:white;
+position:relative;
+}
+
+/* Music Button */
+.music-btn{
+position:fixed;
+top:15px;
+right:15px;
+background:gold;
+color:black;
+border:none;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+font-size:14px;
+}
+
+/* Password Screen */
+.password-screen{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+margin-top:10px;
+width:70%;
+text-align:center;
+}
+
+/* Slideshow */
+.slideshow-container{
+margin:30px auto;
+}
+.slide{display:none;}
+.slide img{
+width:100%;
+border-radius:15px;
+}
+
+/* Ring */
+.ring{
+font-size:80px;
+animation:floatRing 2s ease-in-out infinite alternate;
+}
+@keyframes floatRing{
+from{transform:translateY(0px);}
+to{transform:translateY(-15px);}
+}
+
+/* Typewriter */
+.typewriter{
+border-right:2px solid gold;
+display:inline-block;
+white-space:nowrap;
+overflow:hidden;
+animation:typing 6s steps(60,end), blink .8s infinite;
+}
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+@keyframes blink{50%{border-color:transparent}}
+</style>
+</head>
+<body>
+
+<!-- Password -->
+<div class="password-screen" id="lockScreen">
+<h2>Private For Maato ❤️</h2>
+<input type="password" id="passwordInput" placeholder="Enter password">
+<button class="btn btn-yes" onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+<source src="your-music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵 Play</button>
+
+<section>
+<h1>Happy Birthday Eve, Meri Bindi ❤️</h1>
+<div class="glass">
+<p>"Maine sapne dekhe they tere..., toot-te taaron se tujhe maanga tha...".</p>
+<p>MISS RAJ NANDINI BHARAT, I LOVE YOU THE MOST</p>
+</div>
+</section>
+
+<section>
+<h2>Countdown to 15th February 🎂</h2>
+<div id="countdown" style="font-size:20px;"></div>
+</section>
+
+<section>
+<h2>Our Beautiful Memories 📸</h2>
+<div class="slideshow-container glass">
+<div class="slide"><img src="photo1.jpg"></div>
+<div class="slide"><img src="photo2.jpg"></div>
+<div class="slide"><img src="photo4.jpg"></div>
+<div class="slide"><img src="photo5.jpg"></div>
+<div class="slide"><img src="photo6.jpg"></div>
+<div class="slide"><img src="photo7.jpg"></div>
+<div class="slide"><img src="photo8.jpg"></div>
+</div>
+</section>
+
+<section>
+<h2>From Arun 💌</h2>
+<div class="glass">
+<p class="typewriter">
+Baby, you are my peace, my happiness, and the love I never knew I needed.
+With you, every ordinary moment feels magical.
+</p>
+</div>
+</section>
+
+<section>
+<h2>One Last Surprise... 💍</h2>
+<div class="ring">💍</div>
+<div class="glass">
+<p>Maato, will you be my Valentine?</p>
+<button class="btn btn-yes" onclick="sayYes()">Yes ❤️</button>
+<button class="btn btn-no" onclick="moveButton(this)">No 😜</button>
+<h2 id="response" style="display:none;"></h2>
+</div>
+</section>
+
+<script>
+
+/* Fade In */
+window.onload=function(){
+document.body.style.opacity="1";
+};
+
+/* Password + Music (Mobile Safe) */
+function checkPassword(){
+const input=document.getElementById("passwordInput");
+
+if(input.value==="arunlovesmaato"){
+document.getElementById("lockScreen").style.display="none";
+
+let music=document.getElementById("bgMusic");
+music.play().catch(()=>{});
+document.querySelector(".music-btn").innerText="🔊 Pause";
+
+}else{
+input.style.border="2px solid red";
+}
+}
+
+/* Toggle Music */
+function toggleMusic(){
+let music=document.getElementById("bgMusic");
+let btn=document.querySelector(".music-btn");
+if(music.paused){music.play();btn.innerText="🔊 Pause";}
+else{music.pause();btn.innerText="🎵 Play";}
+}
+
+/* Countdown */
+const birthday=new Date("February 15, 2026 00:00:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let distance=birthday-now;
+let d=Math.floor(distance/(1000*60*60*24));
+let h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((distance%(1000*60*60))/(1000*60));
+let s=Math.floor((distance%(1000*60))/1000);
+
+if(distance>0){
+document.getElementById("countdown").innerHTML=
+d+"d "+h+"h "+m+"m "+s+"s";
+}else{
+document.getElementById("countdown").innerHTML=
+"Happy Birthday My Love 🎉❤️";
+}
+},1000);
+
+/* Slideshow */
+let slideIndex=0;
+showSlides();
+function showSlides(){
+let slides=document.getElementsByClassName("slide");
+for(let i=0;i<slides.length;i++){slides[i].style.display="none";}
+slideIndex++;
+if(slideIndex>slides.length){slideIndex=1}
+slides[slideIndex-1].style.display="block";
+setTimeout(showSlides,3000);
+}
+
+/* Yes */
+function sayYes(){
+document.querySelector(".ring").style.fontSize="120px";
+document.getElementById("response").innerText=
+"Ab mat bol diyo kabhi pucha nahi, warna ass break kardunga teri";
+document.getElementById("response").style.display="block";
+confettiExplosion();
+}
+
+/* No Escape */
+function moveButton(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*60+"%";
+btn.style.left=Math.random()*60+"%";
+btn.innerText="Are you sure? 😜";
+}
+
+/* Confetti */
+function confettiExplosion(){
+for(let i=0;i<120;i++){
+let conf=document.createElement("div");
+conf.style.position="fixed";
+conf.style.width="6px";
+conf.style.height="6px";
+conf.style.background="gold";
+conf.style.left=Math.random()*100+"vw";
+conf.style.top="-10px";
+conf.style.transition="top 3s linear";
+document.body.appendChild(conf);
+setTimeout(()=>conf.style.top="100vh",10);
+setTimeout(()=>conf.remove(),3000);
+}
+}
+
+/* Sparkles */
+function createSparkle(){
+let spark=document.createElement("div");
+spark.style.position="fixed";
+spark.style.width="3px";
+spark.style.height="3px";
+spark.style.background="gold";
+spark.style.borderRadius="50%";
+spark.style.left=Math.random()*100+"vw";
+spark.style.top="100vh";
+spark.style.transition="top 5s linear";
+document.body.appendChild(spark);
+setTimeout(()=>spark.style.top="-10px",10);
+setTimeout(()=>spark.remove(),5000);
+}
+setInterval(createSparkle,300);
+
+</script>
+</body>
+</html>
